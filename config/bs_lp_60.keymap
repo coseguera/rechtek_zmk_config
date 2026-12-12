@@ -27,7 +27,7 @@
 // | TAB  |  Q  |  W  |  E  |  R  |  T  |  Y  |  U  |  I  |  O  |  P  |  [  |  ]  |   "|"   |
 // | CAPS  |  A  |  S  |  D  |  F  |  G  |  H  |  J  |  K  |  L  |  ;  |  '  |     ENTER    |
 // |  SHIFT  |  Z  |  X  |  C  |  V  |  B  |  N  |  M  |  ,  |  .  |  /  |      SHIFT       |
-// |  CTL  |  WIN  |  ALT  |            SPACE              |  ALT  |  WIN  |  MO(1) |  CTL  |
+// |  CTL  |  ALT  |  GUI  |            SPACE              |  GUI  |  ALT  |  CTL |  MO(1)  |
 // ------------------------------------------------------------------------------------------
             label = "Base";
 
@@ -36,26 +36,26 @@
 	&kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp LBKT  &kp RBKT  &kp BSLH
 	&kp CLCK  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMI &kp SQT           &kp RET
 	&kp LSHFT   &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA &kp DOT &kp FSLH           &kp RSHFT
-	&kp LCTRL &kp LGUI &kp LALT             &kp SPACE                     &kp RALT  &kp RGUI  &mo NAV_L   &kp RCTRL
+	&kp LCTRL &kp LALT &kp LGUI             &kp SPACE                     &kp RGUI &kp RALT &kp RCTRL &mo NAV_L
 			>;
 		};
 
 		ble_layer {
 // ------------------------------------------------------------------------------------------------
-// | BT CLR | F1  | F2  | F3  | F4  | F5  | F6  | F7  | F8  | F9  | F10  | F11 | F12 |            |
-// |  BT 1   |   |  UP |   |       |       |       |       |   |     |    |     |     |           |
-// |   BT 2   | LT |  DN  | RT |       |       |       |       |   |     |   |     |              |
-// |    BT 3     |     |      |      |     |     |     |     |     |     |     |                  |
-// |   BT 4  |      |      |                                    | PRT SCR |       |       |  DEL  |
+// | BT CLR | F1  | F2  | F3  | F4  | F5  | F6  | F7  | F8  | F9  | F10  | F11 | F12 |    DEL     |
+// |  BT 1   |   |     |   |       |       |       |       |   |     |    |     |     |           |
+// |   BT 2   |    |      |    |       |       |       |       |   |     |   |     |              |
+// |    BT 3     |     |      |      |     |     |     |     |     |     | UP  |                  |
+// |   BT 4  |      |      |                                    |   LT    |  DN   |  RT   | XXXXX |
 // ------------------------------------------------------------------------------------------------
             label = "Nav";
 
 			bindings = <
-	&bt BT_CLR   &kp F1    &kp F2    &kp F3  &kp F4           &kp F5          &kp F6          &kp F7          &kp F8   &kp F9   &kp F10  &kp F11 &kp F12  &trans
-	&bt BT_SEL 0  &trans    &kp UP    &trans  &trans  &trans &trans &trans  &trans   &trans   &trans   &trans  &trans          &trans 
-	&bt BT_SEL 1   &kp LEFT  &kp DOWN  &kp RIGHT &trans &trans &trans &trans &trans   &trans   &trans   &trans        &trans
-	&bt BT_SEL 2    &trans    &trans    &trans   &trans          &trans          &trans          &trans          &trans   &trans   &trans               &trans
-	&bt BT_SEL 3  &trans   &trans                            &trans                                     &kp PSCRN      &trans      &trans               &kp DEL
+	&bt BT_CLR   &kp F1    &kp F2    &kp F3  &kp F4           &kp F5          &kp F6          &kp F7          &kp F8   &kp F9   &kp F10  &kp F11 &kp F12  &kp DEL
+	&bt BT_SEL 0  &trans    &trans    &trans  &trans  &trans &trans &trans  &trans   &trans   &trans   &trans  &trans          &trans 
+	&bt BT_SEL 1   &trans    &trans    &trans    &trans &trans &trans &trans &trans   &trans   &trans   &trans        &trans
+	&bt BT_SEL 2    &trans    &trans    &trans   &trans          &trans          &trans          &trans          &trans   &trans   &kp UP               &trans
+	&bt BT_SEL 3  &trans   &trans                            &trans                                     &kp LEFT       &kp DOWN    &kp RIGHT            &trans
 			>;
 		};
 	};
